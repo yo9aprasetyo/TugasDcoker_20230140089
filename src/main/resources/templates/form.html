@@ -1,10 +1,179 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Input | MY Website 20230140089</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #fff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 32px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .navbar-brand { font-weight: 700; font-size: 16px; color: #111; }
+        .navbar-brand span { color: #6366f1; }
+        .back-link {
+            font-size: 13px;
+            color: #6b7280;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: #111; }
+
+        /* Content */
+        .container {
+            max-width: 520px;
+            margin: 36px auto;
+            padding: 0 20px;
+        }
+
+        .page-title { font-size: 22px; font-weight: 700; color: #111; margin-bottom: 4px; }
+        .page-sub { font-size: 13px; color: #9ca3af; margin-bottom: 24px; }
+
+        /* Card */
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            padding: 28px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #111;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+            background: #fff;
+        }
+
+        input:focus, select:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+        }
+
+        /* Radio */
+        .radio-group { display: flex; gap: 10px; }
+        .radio-option { flex: 1; }
+        .radio-option input[type="radio"] { display: none; }
+        .radio-label {
+            display: block;
+            text-align: center;
+            padding: 9px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #6b7280;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .radio-option input:checked + .radio-label {
+            border-color: #6366f1;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-weight: 600;
+        }
+
+        /* Divider */
+        hr { border: none; border-top: 1px solid #f3f4f6; margin: 24px 0; }
+
+        /* Buttons */
+        .btn-submit {
+            width: 100%;
+            padding: 10px;
+            background: #6366f1;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn-submit:hover { background: #4f46e5; }
+    </style>
 </head>
 <body>
+<div class="navbar">
+    <div class="navbar-brand">MY Website <span>20230140089</span></div>
+    <a th:href="@{/home}" class="back-link">← Kembali ke Home</a>
+</div>
 
+<div class="container">
+    <div class="page-title">Form Input Mahasiswa</div>
+    <div class="page-sub">Tambah data mahasiswa baru</div>
+
+    <div class="card">
+        <form th:action="@{/form}" method="post">
+
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" name="nama" placeholder="Masukkan nama lengkap" required/>
+            </div>
+
+            <div class="form-group">
+                <label>NIM</label>
+                <input type="text" name="nim" placeholder="2023014xxxx" required/>
+            </div>
+
+            <div class="form-group">
+                <label>Jurusan</label>
+                <select name="jurusan" required>
+                    <option value="" disabled selected>Pilih jurusan</option>
+                    <option>Teknik Informatika</option>
+                    <option>Sistem Informasi</option>
+                    <option>Teknik Elektro</option>
+                    <option>Manajemen Informatika</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Jenis Kelamin</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="laki" name="jenisKelamin" value="Laki-laki" required/>
+                        <label class="radio-label" for="laki">Laki-laki</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="perempuan" name="jenisKelamin" value="Perempuan"/>
+                        <label class="radio-label" for="perempuan">Perempuan</label>
+                    </div>
+                </div>
+            </div>
+
+            <hr/>
+            <button type="submit" class="btn-submit">Submit</button>
+        </form>
+    </div>
+</div>
 </body>
 </html>
