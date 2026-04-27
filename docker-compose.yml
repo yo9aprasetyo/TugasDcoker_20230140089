@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  # Database MySQL
+  db_mysql:
+    image: mysql:8.0
+    container_name: mysql_container
+    environment:
+      MYSQL_DATABASE: deploy_p8
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    ports:
+      - "3307:3306"
+
+  app-enam:
+    build: .
+    restart: always
+    image: yogaprasetyo/enam-app-modern:latest
+    container_name: spring_app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db_mysql
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db_mysql:3306/deploy_p8?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=10000
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ""
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "true"

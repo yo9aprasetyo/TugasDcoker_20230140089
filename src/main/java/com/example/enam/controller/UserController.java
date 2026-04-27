@@ -1,19 +1,22 @@
 package com.example.enam.controller;
 
-
 import com.example.enam.model.User;
+import com.example.enam.repository.UserRepository;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Controller
 public class UserController {
 
-    // Login
+    @Autowired
+    private UserRepository userRepository;
+
+    // Login Page
     @GetMapping("/")
     public String loginPage() {
         return "login";
@@ -24,9 +27,9 @@ public class UserController {
                           @RequestParam String password,
                           HttpSession session,
                           Model model) {
+        // Password sesuai NIM kamu
         if (username.equals("admin") && password.equals("20230140089")) {
             session.setAttribute("loggedIn", true);
-            session.setAttribute("userList", new ArrayList<User>());
             return "redirect:/home";
         } else {
             model.addAttribute("error", "Username atau password salah!");
@@ -34,18 +37,20 @@ public class UserController {
         }
     }
 
-    // Home
+    // Home - Menampilkan data dari Database
     @GetMapping("/home")
     public String homePage(HttpSession session, Model model) {
         if (session.getAttribute("loggedIn") == null) {
             return "redirect:/";
         }
-        List<User> userList = (List<User>) session.getAttribute("userList");
+
+        // Ambil semua data dari MySQL
+        List<User> userList = userRepository.findAll();
         model.addAttribute("userList", userList);
         return "home";
     }
 
-    // Form
+    // Form Page
     @GetMapping("/form")
     public String formPage(HttpSession session) {
         if (session.getAttribute("loggedIn") == null) {
@@ -54,6 +59,7 @@ public class UserController {
         return "form";
     }
 
+    // Submit Form - Menyimpan ke Database
     @PostMapping("/form")
     public String submitForm(@RequestParam String nama,
                              @RequestParam String nim,
@@ -63,9 +69,12 @@ public class UserController {
         if (session.getAttribute("loggedIn") == null) {
             return "redirect:/";
         }
-        List<User> userList = (List<User>) session.getAttribute("userList");
-        userList.add(new User(nama, nim, jenisKelamin, jurusan));
-        session.setAttribute("userList", userList);
+
+        // Simpan data baru ke Database
+        // Sesuaikan urutan: nim, nama, jenisKelamin, jurusan (sesuai Model User)
+        User newUser = new User(nim, nama, jenisKelamin, jurusan);
+        userRepository.save(newUser);
+
         return "redirect:/home";
     }
 
